@@ -1,0 +1,73 @@
+{
+ "work": "sangetsuki",
+ "generator": "claude-code-manual",
+ "criteriaVersion": 3,
+ "note": "p=段落ID, surface=表層文字列, nth=段落内で何回目の出現か(1始まり), level=1少なめ/2普通/3多め, kind=echo(前後の語の再出)/infer(描写から推理)/idiom(やや難しい慣用句), ctx=前後の文脈(【】が対象。検証用), reason=選んだ理由",
+ "masks": [
+  {"p": 1, "surface": "歯牙", "nth": 1, "level": 2, "kind": "idiom", "ctx": "として【歯牙】にもかけ", "reason": "慣用句「歯牙にもかけない」"},
+  {"p": 1, "surface": "発狂", "nth": 1, "level": 3, "kind": "infer", "ctx": "遂に【発狂】した", "reason": "「狂悖の性は愈々抑え難く」の帰結。直後の奇行"},
+  {"p": 1, "surface": "李徴", "nth": 3, "level": 3, "kind": "echo", "ctx": "儁才【李徴】の自尊心", "reason": "この段落の主人公"},
+
+  {"p": 2, "surface": "李徴", "nth": 1, "level": 2, "kind": "infer", "ctx": "我が友、【李徴】子ではないか", "reason": "虎の口から人の声。第1段落で失踪した人物"},
+  {"p": 2, "surface": "虎", "nth": 3, "level": 3, "kind": "echo", "ctx": "躍り出た。【虎】は、あわや", "reason": "直前の「一匹の猛虎」"},
+  {"p": 2, "surface": "叢", "nth": 2, "level": 3, "kind": "echo", "ctx": "元の【叢】に隠れた", "reason": "直前の「叢の中から躍り出た」"},
+
+  {"p": 3, "surface": "李徴", "nth": 1, "level": 1, "kind": "echo", "ctx": "隴西の【李徴】である", "reason": "冒頭「隴西の李徴は」をそのまま名乗る"},
+
+  {"p": 4, "surface": "懐かしい", "nth": 1, "level": 2, "kind": "echo", "ctx": "忘れる程に【懐かしい】", "reason": "前の「懐かしげに久闊を叙した」"},
+  {"p": 4, "surface": "姿", "nth": 2, "level": 3, "kind": "echo", "ctx": "自分が【姿】を現せば", "reason": "前の「あさましい姿をさらせようか」"},
+  {"p": 4, "surface": "故人", "nth": 2, "level": 3, "kind": "echo", "ctx": "図らずも【故人】に遇う", "reason": "前の「故人（とも）の前に」"},
+
+  {"p": 5, "surface": "声", "nth": 1, "level": 3, "kind": "infer", "ctx": "見えざる【声】と対談", "reason": "叢に隠れて姿は見えず、声だけがする"},
+  {"p": 5, "surface": "祝辞", "nth": 1, "level": 3, "kind": "infer", "ctx": "対する李徴の【祝辞】", "reason": "友の出世（現在の地位）に対して述べるもの"},
+
+  {"p": 6, "surface": "兎", "nth": 2, "level": 1, "kind": "echo", "ctx": "自分の口は【兎】の血", "reason": "直前の「一匹の兎が駈け過ぎる」"},
+  {"p": 6, "surface": "懼", "nth": 2, "level": 2, "kind": "echo", "ctx": "深く【懼】れた", "reason": "直前の「そうして懼れた」"},
+  {"p": 6, "surface": "夢", "nth": 4, "level": 3, "kind": "echo", "ctx": "これは【夢】だぞと", "reason": "「これは夢に違いない」「夢の中で」と続く"},
+  {"p": 6, "surface": "理由", "nth": 2, "level": 3, "kind": "echo", "ctx": "取って、【理由】も分らずに生きて", "reason": "直前の「理由も分らずに押付けられた」と対"},
+  {"p": 6, "surface": "人間", "nth": 2, "level": 3, "kind": "echo", "ctx": "自分の中の【人間】が目を覚ました", "reason": "前文「自分の中の人間は忽ち姿を消した」"},
+  {"p": 6, "surface": "分ら", "nth": 5, "level": 3, "kind": "echo", "ctx": "誰にも【分ら】ない。己と", "reason": "「誰にも分らない。」の畳みかけ"},
+
+  {"p": 8, "surface": "詩人", "nth": 2, "level": 2, "kind": "echo", "ctx": "一人前の【詩人】面", "reason": "段落冒頭「詩人として名を成す積り」"},
+  {"p": 8, "surface": "伝え", "nth": 1, "level": 3, "kind": "echo", "ctx": "後代に【伝え】ないでは", "reason": "前の「伝録して戴きたい」"},
+
+  {"p": 9, "surface": "第一流", "nth": 2, "level": 1, "kind": "echo", "ctx": "このままでは、【第一流】の作品", "reason": "前文「作者の素質が第一流に属する」との対比"},
+  {"p": 9, "surface": "作者", "nth": 2, "level": 3, "kind": "echo", "ctx": "成程、【作者】の素質", "reason": "前の「作者の才の非凡」"},
+
+  {"p": 11, "surface": "夢", "nth": 2, "level": 2, "kind": "echo", "ctx": "見る【夢】にだよ", "reason": "前文「夢に見ることがあるのだ」"},
+  {"p": 11, "surface": "自嘲癖", "nth": 1, "level": 3, "kind": "echo", "ctx": "青年李徴の【自嘲癖】を", "reason": "前段落「自らを嘲るか如くに言った」"},
+  {"p": 11, "surface": "虎", "nth": 1, "level": 3, "kind": "echo", "ctx": "成りそこなって【虎】になった", "reason": "李徴の今の姿"},
+
+  {"p": 17, "surface": "残月", "nth": 1, "level": 3, "kind": "echo", "ctx": "時に、【残月】、光", "reason": "第2段落「残月の光をたよりに」。夜明け前"},
+  {"p": 17, "surface": "詩人", "nth": 1, "level": 3, "kind": "infer", "ctx": "この【詩人】の薄倖", "reason": "詩を吟じ終えた李徴。第11段落「詩人に成りそこなって」"},
+
+  {"p": 18, "surface": "臆病", "nth": 2, "level": 1, "kind": "echo", "ctx": "我が【臆病】な自尊心", "reason": "前の「臆病な自尊心とでもいうべきもの」"},
+  {"p": 18, "surface": "猛獣", "nth": 3, "level": 2, "kind": "echo", "ctx": "羞恥心が【猛獣】だった", "reason": "前文「猛獣使であり、その猛獣に当るのが」"},
+  {"p": 18, "surface": "珠", "nth": 2, "level": 2, "kind": "echo", "ctx": "己の【珠】なるべき", "reason": "前の「己の珠に非ざることを惧れる」と対句"},
+  {"p": 18, "surface": "自尊心", "nth": 2, "level": 3, "kind": "echo", "ctx": "臆病な【自尊心】とでも", "reason": "前文「自尊心が無かったとは云わない」"},
+  {"p": 18, "surface": "臆病", "nth": 3, "level": 3, "kind": "echo", "ctx": "内なる【臆病】な自尊心", "reason": "繰り返される「臆病な自尊心」"},
+  {"p": 18, "surface": "伍", "nth": 2, "level": 3, "kind": "echo", "ctx": "瓦に【伍】すること", "reason": "前の「俗物の間に伍することも潔しとしなかった」"},
+  {"p": 18, "surface": "才能", "nth": 3, "level": 3, "kind": "echo", "ctx": "乏しい【才能】であり", "reason": "前の「僅かばかりの才能を空費」「才能の不足」"},
+  {"p": 18, "surface": "灼", "nth": 2, "level": 3, "kind": "echo", "ctx": "この胸を【灼】く悲しみ", "reason": "前の「胸を灼かれるような悔」"},
+  {"p": 18, "surface": "夜露", "nth": 1, "level": 3, "kind": "infer", "ctx": "濡れたのは、【夜露】のため", "reason": "第17段落「白露は地に滋く」。毛皮を濡らすのは涙だけではない"},
+
+  {"p": 20, "surface": "妻子", "nth": 1, "level": 2, "kind": "echo", "ctx": "それは我が【妻子】のこと", "reason": "第1段落「妻子の衣食のために」、第18段落「妻子を苦しめ」"},
+  {"p": 20, "surface": "南", "nth": 1, "level": 3, "kind": "infer", "ctx": "君が【南】から帰ったら", "reason": "第2段落、袁傪は嶺南へ使いする途中"},
+
+  {"p": 21, "surface": "自嘲", "nth": 1, "level": 2, "kind": "echo", "ctx": "先刻の【自嘲】的な", "reason": "第10・11段落「自らを嘲る」「自嘲癖」"},
+
+  {"p": 22, "surface": "詩業", "nth": 1, "level": 2, "kind": "echo", "ctx": "乏しい【詩業】の方", "reason": "第1段落「己の詩業に半ば絶望した」"},
+  {"p": 22, "surface": "妻子", "nth": 1, "level": 3, "kind": "echo", "ctx": "ようとする【妻子】のこと", "reason": "前段落の頼み（妻子が飢凍しないように）"},
+
+  {"p": 23, "surface": "酔っ", "nth": 1, "level": 1, "kind": "echo", "ctx": "自分が【酔っ】ていて", "reason": "第20段落「酔わねばならぬ時が、（虎に還らねばならぬ時が）」"},
+  {"p": 23, "surface": "姿", "nth": 2, "level": 3, "kind": "echo", "ctx": "醜悪な【姿】を示して", "reason": "前の「今の姿をもう一度お目に掛けよう」"},
+  {"p": 23, "surface": "嶺南", "nth": 1, "level": 3, "kind": "echo", "ctx": "袁傪が【嶺南】からの帰途", "reason": "第2段落「嶺南に使し」"},
+
+  {"p": 24, "surface": "馬", "nth": 1, "level": 3, "kind": "echo", "ctx": "述べ、【馬】に上った", "reason": "第4段落「馬から下りて叢に近づき」"},
+
+  {"p": 25, "surface": "虎", "nth": 1, "level": 1, "kind": "echo", "ctx": "一匹の【虎】が草の茂み", "reason": "約束どおり姿を見せる。第2段落「一匹の猛虎が叢の中から躍り出た」と対"},
+  {"p": 25, "surface": "丘", "nth": 1, "level": 2, "kind": "echo", "ctx": "一行が【丘】の上", "reason": "第23段落「あの丘に上ったら」"},
+  {"p": 25, "surface": "振返っ", "nth": 1, "level": 3, "kind": "echo", "ctx": "通りに【振返っ】て", "reason": "第23段落「振りかえって見て貰いたい」"},
+  {"p": 25, "surface": "草地", "nth": 1, "level": 3, "kind": "echo", "ctx": "林間の【草地】を", "reason": "第2段落「林中の草地を通って」"}
+ ]
+}

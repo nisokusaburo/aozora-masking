@@ -119,8 +119,8 @@ async function showList() {
       h('h2', null, 'マスキング読書とは'),
       h('p', null, '名作の一部を隠した状態で読み、隠れた言葉を当てながら読み進める読書です。隠れている言葉は、主に次の3パターンです。'),
       h('ol', null,
-        h('li', null, h('b', null, '作品内の別の言葉'), '　作品のどこかに、同じ言葉が使われています。'),
-        h('li', null, h('b', null, '必然的にその表現になる言葉'), '　当てるには、少し推論や文脈を読む力が必要です。'),
+        h('li', null, h('b', null, '作品内のどこかにある言葉'), '　作品のどこかに、同じ言葉が使われています。'),
+        h('li', null, h('b', null, '必然的にその表現になる言葉'), '　当てるには、推論や文脈を読む力が必要です。'),
         h('li', null, h('b', null, '慣用句'), '　慣用句の知識が試されます。'))),
     h('h2', null, `作品（密度：${DENSITY_LABEL[store.settings.density]}）`));
   view.append(page);
@@ -201,17 +201,20 @@ function renderReader() {
 
 /* 段落を DOM にする。マスクは親文字ごと隠す（検証済みなのでルビの途中で切れない） */
 function renderPara(p, density) {
-  const cls = [p.indent ? 'indent' : '', p.align === 'end' ? 'end' : ''].filter(Boolean).join(' ');
-  const el = h('p', { class: cls || null, 'data-p': p.id });
+  const cls = [p.indent ? 'indent' : '', p.align === 'end' ? 'end' : '',
+    p.heading ? `heading h${p.heading}` : ''].filter(Boolean).join(' ');
+  const el = h('p', { class: cls || null, 'data-p': p.id,
+    style: p.blockIndent ? `padding-inline-start:${p.blockIndent}em` : null });
   const masks = (p.masks || []).filter(m => m.lv <= density);
   const maskAt = pos => masks.find(m => m.s <= pos && pos < m.e);
+  const emph = (seg, node) => seg.em ? h('span', { class: 'em' }, node) : node; // 傍点
 
   // セグメントを「マスクに属するか」で区切った単位に分ける
   const units = [];
   let pos = 0;
   for (const seg of p.segs) {
     if (seg.rb != null) {
-      units.push({ node: () => h('ruby', null, seg.rb, h('rt', null, seg.rt)), mask: maskAt(pos), len: seg.rb.length });
+      units.push({ node: () => emph(seg, h('ruby', null, seg.rb, h('rt', null, seg.rt))), mask: maskAt(pos), len: seg.rb.length });
       pos += seg.rb.length;
     } else {
       const t = seg.t;
@@ -223,7 +226,7 @@ function renderPara(p, density) {
       const c = [...cuts].sort((a, b) => a - b);
       for (let i = 0; i < c.length - 1; i++) {
         const piece = t.slice(c[i], c[i + 1]);
-        units.push({ node: () => document.createTextNode(piece), mask: maskAt(pos + c[i]), len: piece.length });
+        units.push({ node: () => emph(seg, document.createTextNode(piece)), mask: maskAt(pos + c[i]), len: piece.length });
       }
       pos += t.length;
     }

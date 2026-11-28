@@ -128,6 +128,14 @@ table.stats td small { color: var(--muted); display: block; font-size: 11px; }
 .reader p.indent { text-indent: 1em; }
 .reader p.end { text-align: end; }
 .reader rt { font-size: 0.5em; }
+.reader p.heading { font-weight: 600; font-size: 1.15em; padding-inline-start: 3em; }
+.reader.horizontal p.heading { margin: 1.6em 0 0.6em; }
+.reader.vertical p.heading { margin: 0 1.2em 0 0.6em; }
+.reader .em {
+  -webkit-text-emphasis: sesame;
+  text-emphasis: sesame;
+}
+.reader.horizontal .em { -webkit-text-emphasis-position: over right; text-emphasis-position: over right; }
 .reader.vertical .colophon, .reader.horizontal .colophon { font-family: var(--gothic); }
 .colophon {
   font-size: 12px; line-height: 1.8; color: var(--muted);
