@@ -1,7 +1,7 @@
 {
  "work": "rashomon",
  "generator": "claude-code-manual",
- "criteriaVersion": 2,
+ "criteriaVersion": 3,
  "note": "p=段落ID, surface=表層文字列, nth=段落内で何回目の出現か(1始まり), level=1少なめ/2普通/3多め, kind=echo(前後の語の再出)/infer(描写から推理)/idiom(やや難しい慣用句), ctx=前後の文脈(【】が対象。検証用), reason=選んだ理由",
  "masks": [
   {"p": 2, "surface": "雨やみ", "nth": 1, "level": 2, "kind": "echo", "ctx": "ほかにも、【雨やみ】をする", "reason": "第1段落「雨やみを待っていた」"},
@@ -13,12 +13,10 @@
 
   {"p": 4, "surface": "鴉", "nth": 3, "level": 2, "kind": "echo", "ctx": "見えた。【鴉】は、勿論", "reason": "同段落で二度出た鴉。「死人の肉を、啄みに来る」"},
   {"p": 4, "surface": "胡麻", "nth": 1, "level": 3, "kind": "infer", "ctx": "それが【胡麻】をまいたように", "reason": "夕焼け空に散らばる黒い鴉の見え方"},
-  {"p": 4, "surface": "石段", "nth": 2, "level": 3, "kind": "echo", "ctx": "七段ある【石段】の一番上", "reason": "直前の「石段の上に」"},
 
   {"p": 5, "surface": "衰微", "nth": 2, "level": 1, "kind": "echo", "ctx": "実はこの【衰微】の小さな", "reason": "前文「一通りならず衰微していた」"},
   {"p": 5, "surface": "暇", "nth": 2, "level": 2, "kind": "echo", "ctx": "主人から、【暇】を出された", "reason": "前の「四五日前に暇を出された」"},
   {"p": 5, "surface": "雨やみ", "nth": 2, "level": 3, "kind": "echo", "ctx": "だから「下人が【雨やみ】を待って", "reason": "同段落冒頭で引用した同じ一文"},
-  {"p": 5, "surface": "聞い", "nth": 1, "level": 3, "kind": "echo", "ctx": "聞くともなく【聞い】ていた", "reason": "直前の「聞くともなく」"},
 
   {"p": 6, "surface": "雲", "nth": 1, "level": 2, "kind": "infer", "ctx": "うす暗い【雲】を支えて", "reason": "見上げた空、甍が「重たくうす暗い」ものを支える"},
   {"p": 6, "surface": "屋根", "nth": 1, "level": 3, "kind": "infer", "ctx": "門の【屋根】が、", "reason": "「見上げると」「甍の先に」から"},
@@ -28,11 +26,10 @@
   {"p": 7, "surface": "肯定", "nth": 2, "level": 3, "kind": "echo", "ctx": "積極的に【肯定】する", "reason": "前の「肯定しながらも」"},
 
   {"p": 8, "surface": "蟋蟀", "nth": 1, "level": 1, "kind": "echo", "ctx": "とまっていた【蟋蟀】も", "reason": "第2段落「丹塗の剥げた…円柱に、蟋蟀が一匹とまっている」"},
-  {"p": 8, "surface": "夕闇", "nth": 1, "level": 3, "kind": "echo", "ctx": "間を、【夕闇】と共に", "reason": "第6段落「夕闇は次第に空を低くして」"},
   {"p": 8, "surface": "寒さ", "nth": 1, "level": 3, "kind": "infer", "ctx": "欲しいほどの【寒さ】である", "reason": "「夕冷え」「火桶が欲しい」から"},
 
   {"p": 9, "surface": "梯子", "nth": 2, "level": 2, "kind": "echo", "ctx": "その【梯子】の一番下", "reason": "直前の「丹を塗った梯子」"},
-  {"p": 9, "surface": "死人", "nth": 1, "level": 3, "kind": "echo", "ctx": "どうせ【死人】ばかり", "reason": "第3・4段落、門の上に棄てられた死人"},
+  {"p": 9, "surface": "死人", "nth": 1, "level": 3, "kind": "infer", "ctx": "どうせ【死人】ばかり", "reason": "第3・4段落の状況から推理（門の上には死人が棄てられている）"},
 
   {"p": 10, "surface": "高", "nth": 1, "level": 2, "kind": "idiom", "ctx": "ばかりだと【高】を括って", "reason": "慣用句「高を括る」"},
   {"p": 10, "surface": "梯子", "nth": 2, "level": 3, "kind": "echo", "ctx": "それが、【梯子】を二三段", "reason": "段落冒頭「幅の広い梯子の中段に」"},
@@ -40,7 +37,6 @@
   {"p": 10, "surface": "火", "nth": 3, "level": 3, "kind": "echo", "ctx": "しかもその【火】をそこここ", "reason": "直前の「火をとぼして」"},
 
   {"p": 11, "surface": "足音", "nth": 1, "level": 2, "kind": "idiom", "ctx": "ように【足音】をぬすんで", "reason": "「足音をぬすむ」。守宮のように忍び寄る"},
-  {"p": 11, "surface": "恐る", "nth": 2, "level": 3, "kind": "echo", "ctx": "恐る【恐る】、", "reason": "畳語「恐る恐る」"},
 
   {"p": 12, "surface": "人形", "nth": 1, "level": 2, "kind": "infer", "ctx": "造った【人形】のように", "reason": "「土を捏ねて造った」「口を開いたり手を延ばしたり」"},
   {"p": 12, "surface": "狭い", "nth": 1, "level": 3, "kind": "infer", "ctx": "思ったより【狭い】ので", "reason": "「範囲が」「数は幾つともわからない」"},
@@ -62,19 +58,13 @@
   {"p": 17, "surface": "盗人", "nth": 1, "level": 1, "kind": "echo", "ctx": "自分が、【盗人】になる気", "reason": "第7・16段落「盗人になる」"},
   {"p": 17, "surface": "死人", "nth": 2, "level": 3, "kind": "echo", "ctx": "上で、【死人】の髪の毛", "reason": "段落冒頭「死人の髪の毛を抜く」"},
 
-  {"p": 18, "surface": "太刀", "nth": 1, "level": 3, "kind": "echo", "ctx": "聖柄の【太刀】に手を", "reason": "第9段落「腰にさげた聖柄の太刀」"},
-
-  {"p": 19, "surface": "飛び", "nth": 1, "level": 2, "kind": "echo", "ctx": "ように、【飛び】上った", "reason": "前段落、下人が「飛び上った」のと対"},
-
   {"p": 21, "surface": "腕", "nth": 2, "level": 2, "kind": "echo", "ctx": "ばかりの【腕】である", "reason": "前文「老婆の腕をつかんで」"},
-  {"p": 21, "surface": "逃げ", "nth": 1, "level": 3, "kind": "infer", "ctx": "慌てふためいて【逃げ】ようとする", "reason": "「行手を塞いで」"},
 
   {"p": 23, "surface": "意識", "nth": 2, "level": 1, "kind": "echo", "ctx": "そうしてこの【意識】は", "reason": "直前の「と云う事を意識した」"},
   {"p": 23, "surface": "黙っ", "nth": 2, "level": 2, "kind": "echo", "ctx": "執拗く【黙っ】ている", "reason": "前の「老婆は黙っている」"},
   {"p": 23, "surface": "憎悪", "nth": 1, "level": 3, "kind": "echo", "ctx": "燃えていた【憎悪】の心", "reason": "第16段落「はげしい憎悪」「燃え上り」"},
 
   {"p": 24, "surface": "縄", "nth": 1, "level": 2, "kind": "infer", "ctx": "お前に【縄】をかけて", "reason": "「検非違使の庁の役人などではない」から捕縛"},
-  {"p": 24, "surface": "己", "nth": 2, "level": 3, "kind": "echo", "ctx": "それを【己】に話し", "reason": "冒頭の「己は」"},
 
   {"p": 25, "surface": "唇", "nth": 1, "level": 2, "kind": "infer", "ctx": "一つになった【唇】を", "reason": "「鼻と一つになった」「噛んでいるように動かした」"},
   {"p": 25, "surface": "見開い", "nth": 1, "level": 3, "kind": "echo", "ctx": "老婆は、【見開い】ていた眼", "reason": "第23段落「見開いて」"},
@@ -95,16 +85,13 @@
   {"p": 30, "surface": "反対", "nth": 1, "level": 3, "kind": "infer", "ctx": "全然、【反対】な方向", "reason": "老婆を捕えた時の（悪を憎む）勇気とは逆"},
 
   {"p": 32, "surface": "面皰", "nth": 1, "level": 2, "kind": "echo", "ctx": "右の手を【面皰】から離して", "reason": "第30段落「右の手では…面皰を気にしながら」"},
-  {"p": 32, "surface": "離し", "nth": 1, "level": 3, "kind": "infer", "ctx": "面皰から【離し】て", "reason": "右の手が面皰から襟上へ移る"},
 
   {"p": 33, "surface": "饑死", "nth": 1, "level": 1, "kind": "echo", "ctx": "そうしなければ、【饑死】をする体", "reason": "老婆の言い分（第28段落）をそのまま返す"},
-  {"p": 33, "surface": "己", "nth": 2, "level": 3, "kind": "echo", "ctx": "恨むまいな。【己】もそうし", "reason": "直前の「己が引剥をしよう」"},
 
   {"p": 34, "surface": "着物", "nth": 2, "level": 2, "kind": "echo", "ctx": "檜皮色の【着物】をわきに", "reason": "前の「老婆の着物を剥ぎとった」、第14段落「檜皮色の着物」"},
   {"p": 34, "surface": "剥ぎ", "nth": 2, "level": 3, "kind": "echo", "ctx": "下人は、【剥ぎ】とった", "reason": "段落冒頭「剥ぎとった」"},
 
   {"p": 35, "surface": "裸", "nth": 1, "level": 2, "kind": "infer", "ctx": "その【裸】の体", "reason": "前段落で着物を剥ぎとられている"},
-  {"p": 35, "surface": "白髪", "nth": 1, "level": 3, "kind": "echo", "ctx": "短い【白髪】を倒", "reason": "第14段落「白髪頭の」"},
   {"p": 35, "surface": "夜", "nth": 1, "level": 3, "kind": "echo", "ctx": "たる【夜】があるばかり", "reason": "前段落「夜の底へかけ下りた」"}
  ]
 }
