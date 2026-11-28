@@ -114,7 +114,15 @@ $('#btn-stats').addEventListener('click', () => { location.hash = '#/stats'; });
 /* ───────── 作品一覧 ───────── */
 async function showList() {
   setBar({ title: 'マスキング読書' });
-  const page = h('div', { class: 'page' }, h('h2', null, `作品（密度：${DENSITY_LABEL[store.settings.density]}）`));
+  const page = h('div', { class: 'page' },
+    h('section', { class: 'intro' },
+      h('h2', null, 'マスキング読書とは'),
+      h('p', null, '名作の一部を隠した状態で読み、隠れた言葉を当てながら読み進める読書です。隠れている言葉は、主に次の3パターンです。'),
+      h('ol', null,
+        h('li', null, h('b', null, '作品内の別の言葉'), '　作品のどこかに、同じ言葉が使われています。'),
+        h('li', null, h('b', null, '必然的にその表現になる言葉'), '　当てるには、少し推論や文脈を読む力が必要です。'),
+        h('li', null, h('b', null, '慣用句'), '　慣用句の知識が試されます。'))),
+    h('h2', null, `作品（密度：${DENSITY_LABEL[store.settings.density]}）`));
   view.append(page);
   let index;
   try { index = await getIndex(); }
