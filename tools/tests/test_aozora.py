@@ -61,8 +61,39 @@ class AnnotationTest(unittest.TestCase):
         self.assertEqual(w, [])
 
     def test_unknown_annotation_warns(self):
-        p, w = segs("あいう［＃「あいう」に傍点］")
+        p, w = segs("あいう［＃「あいう」に傍線］")
         self.assertEqual(plain_text(p["segs"]), "あいう")
+        self.assertEqual(len(w), 1)
+
+
+class HeadingEmphasisTest(unittest.TestCase):
+    def test_heading(self):
+        p, w = segs("［＃５字下げ］第一夜［＃「第一夜」は中見出し］")
+        self.assertEqual(p["heading"], 2)
+        self.assertNotIn("blockIndent", p)
+        self.assertEqual(plain_text(p["segs"]), "第一夜")
+        self.assertEqual(w, [])
+
+    def test_block_indent(self):
+        p, _ = segs("［＃２字下げ］あいう")
+        self.assertEqual(p["blockIndent"], 2)
+
+    def test_emphasis(self):
+        p, w = segs("生きもののさだめ［＃「さだめ」に傍点］だ")
+        self.assertEqual(p["segs"], [{"t": "生きものの"}, {"t": "さだめ", "em": True}, {"t": "だ"}])
+        self.assertEqual(w, [])
+
+    def test_emphasis_on_ruby(self):
+        p, w = segs("自分の人間《にんげん》［＃「人間」に傍点］が")
+        self.assertEqual(p["segs"], [{"t": "自分の"}, {"rb": "人間", "rt": "にんげん", "em": True}, {"t": "が"}])
+        self.assertEqual(w, [])
+
+    def test_emphasis_two_same(self):
+        p, _ = segs("人間［＃「人間」に傍点］と人間［＃「人間」に傍点］")
+        self.assertEqual([s.get("em", False) for s in p["segs"]], [True, False, True])
+
+    def test_emphasis_not_found_warns(self):
+        _, w = segs("あいう［＃「えお」に傍点］")
         self.assertEqual(len(w), 1)
 
 

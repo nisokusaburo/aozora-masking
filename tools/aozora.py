@@ -55,6 +55,64 @@ ALIGN_ANNOTS = {
     re.compile(r"^地から[０-９\d]+字上げ$"): "end",
     re.compile(r"^地付き$"): "end",
 }
+INDENT_RE = re.compile(r"^([０-９\d]+)字下げ$")
+HEADING_RE = re.compile(r"^「(.+)」は(大|中|小)見出し$")
+EMPH_RE = re.compile(r"^「(.+)」に傍点$")
+EM_OPEN, EM_CLOSE = "", ""  # 傍点範囲の一時的な目印（解析後に取り除く）
+
+
+def _zen2int(s: str) -> int:
+    return int(s.translate(str.maketrans("０１２３４５６７８９", "0123456789")))
+
+
+def _mark_emphasis(line: str, warnings: list[str], lineno: int) -> str:
+    """［＃「X」に傍点］ を、直前の X を目印で囲む形に置き換える。
+    直前が X《ルビ》 の場合はルビ記法ごと囲む。"""
+    out = ""
+    pos = 0
+    for m in ANNOT_RE.finditer(line):
+        out += line[pos:m.start()]
+        pos = m.end()
+        em = EMPH_RE.match(m.group(1))
+        if not em:
+            out += m.group(0)
+            continue
+        target = em.group(1)
+        rm = re.search(r"《[^》]*》$", out)
+        body = out[:rm.start()] if rm else out
+        if body.endswith(target):
+            start = len(body) - len(target)
+            out = out[:start] + EM_OPEN + out[start:] + EM_CLOSE
+        else:
+            warnings.append(f"{lineno}行目: 傍点の対象が直前に見つからない: {target}")
+    return out + line[pos:]
+
+
+def _apply_emphasis(segs: list[dict], warnings: list[str], lineno: int) -> list[dict]:
+    out: list[dict] = []
+    em = False
+    for s in segs:
+        if "rb" in s:
+            if EM_OPEN in s["rb"] or EM_CLOSE in s["rb"]:
+                warnings.append(f"{lineno}行目: 傍点がルビの途中にかかっている（傍点を無視）")
+                s = {**s, "rb": s["rb"].replace(EM_OPEN, "").replace(EM_CLOSE, "")}
+            out.append({**s, "em": True} if em else s)
+            continue
+        for part in re.split(f"([{EM_OPEN}{EM_CLOSE}])", s["t"]):
+            if part == EM_OPEN:
+                em = True
+            elif part == EM_CLOSE:
+                em = False
+            elif part:
+                out.append({"t": part, "em": True} if em else {"t": part})
+    # 隣り合う同じ種類のテキストをまとめる
+    merged: list[dict] = []
+    for s in out:
+        if merged and "t" in s and "t" in merged[-1] and s.get("em") == merged[-1].get("em"):
+            merged[-1] = {**merged[-1], "t": merged[-1]["t"] + s["t"]}
+        else:
+            merged.append(s)
+    return merged
 
 
 def parse_line(line: str, warnings: list[str], lineno: int) -> dict:
@@ -75,6 +133,7 @@ def parse_line(line: str, warnings: list[str], lineno: int) -> dict:
         return ch
 
     line = GAIJI_RE.sub(_gaiji, line)
+    line = _mark_emphasis(line, warnings, lineno)
 
     # 残りの注記（［＃…］）。書式として分かるものは段落属性に、それ以外は警告して除く
     def _annot(m: re.Match) -> str:
@@ -83,6 +142,14 @@ def parse_line(line: str, warnings: list[str], lineno: int) -> dict:
             if pat.match(body):
                 para["align"] = align
                 return ""
+        hm = HEADING_RE.match(body)
+        if hm:
+            para["heading"] = {"大": 1, "中": 2, "小": 3}[hm.group(2)]
+            return ""
+        im = INDENT_RE.match(body)
+        if im and m.start() == 0:
+            para["blockIndent"] = _zen2int(im.group(1))
+            return ""
         warnings.append(f"{lineno}行目: 未対応の注記を除去: ［＃{body}］")
         return ""
 
@@ -94,7 +161,9 @@ def parse_line(line: str, warnings: list[str], lineno: int) -> dict:
         para["indent"] = len(line) - len(stripped)
     line = stripped
 
-    para["segs"] = parse_ruby(line, warnings, lineno)
+    para["segs"] = _apply_emphasis(parse_ruby(line, warnings, lineno), warnings, lineno)
+    if "heading" in para:
+        para.pop("blockIndent", None)  # 見出しの字下げは表示側で扱う
     if gaiji_notes:
         para["gaiji"] = gaiji_notes
     return para

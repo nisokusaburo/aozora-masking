@@ -80,6 +80,9 @@ def resolve(parsed: dict, candidates: list[dict]) -> Result:
         if para is None:
             err("段落が存在しない")
             continue
+        if "heading" in para:
+            err("見出しにはマスクを置かない")
+            continue
         surface, nth, level = c["surface"], c["nth"], c["level"]
         if not surface:
             err("表層文字列が空")

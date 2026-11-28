@@ -28,7 +28,7 @@ def main(slug: str) -> None:
 
     paragraphs = []
     for p in parsed["paragraphs"]:
-        q = {k: p[k] for k in ("id", "indent", "align", "segs") if k in p}
+        q = {k: p[k] for k in ("id", "indent", "blockIndent", "align", "heading", "segs") if k in p}
         if p["id"] in res.masks:
             q["masks"] = [{k: m[k] for k in ("id", "s", "e", "lv", "k") if m.get(k) is not None}
                           for m in res.masks[p["id"]]]
