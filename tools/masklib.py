@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from aozora import plain_text
 
 CTX_RE = re.compile(r"^(.*)【(.*)】(.*)$", re.S)
+KINDS = {"echo": "前後の語の再出", "infer": "描写から推理", "idiom": "慣用句"}
 PUNCT = set("、。，．・：；？！「」『』（）〔〕［］｛｝〈〉《》…―─　 \t")
 
 
@@ -86,6 +87,10 @@ def resolve(parsed: dict, candidates: list[dict]) -> Result:
         if level not in (1, 2, 3):
             err(f"表示レベルが 1〜3 でない: {level}")
             continue
+        kind = c.get("kind")
+        if kind is not None and kind not in KINDS:
+            err(f"kind が不正: {kind}（{'/'.join(KINDS)} のいずれか）")
+            continue
         mid = mask_id(c)
         if mid in seen_ids:
             err("同じマスクが重複している")
@@ -137,7 +142,7 @@ def resolve(parsed: dict, candidates: list[dict]) -> Result:
             warn(f"長い（{len(surface)} 文字）")
 
         res.masks.setdefault(c["p"], []).append(
-            {"id": mid, "s": start, "e": end, "lv": level, "ans": surface})
+            {"id": mid, "s": start, "e": end, "lv": level, "ans": surface, "k": kind})
 
     # 重なりのチェック
     for pid, ms in res.masks.items():
@@ -165,6 +170,9 @@ def stats(parsed: dict, res: Result) -> list[str]:
     for m in all_m:
         lengths[m["e"] - m["s"]] = lengths.get(m["e"] - m["s"], 0) + 1
     lines.append("  文字数の分布: " + "、".join(f"{k}字×{v}" for k, v in sorted(lengths.items())))
+    lines.append("  種類別: " + "、".join(
+        f"{KINDS.get(k, '未指定')} {sum(1 for m in all_m if m['k'] == k)}"
+        for k in [*KINDS, None] if any(m["k"] == k for m in all_m)))
     empty = [p["id"] for p in parsed["paragraphs"] if p["id"] not in res.masks]
     lines.append(f"  マスクのない段落: {empty}")
     return lines

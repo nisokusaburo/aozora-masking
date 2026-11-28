@@ -52,6 +52,20 @@ async function getJSON(path) {
 }
 const getIndex = () => getJSON('works/index.json');
 const getWork = slug => getJSON(`works/${encodeURIComponent(slug)}.json`);
+const KIND_LABEL = { echo: '前後の語', infer: '推理', idiom: '慣用句' };
+
+/* 作品の現在のマスク一覧（id → {lv, k}）。マスクを作り直して消えた語の記録は集計から外すために使う */
+function maskMap(work) {
+  const m = new Map();
+  for (const p of work.paragraphs) for (const x of p.masks || []) m.set(x.id, x);
+  return m;
+}
+/* 現存するマスクの採点だけを、現在のレベル・種類つきで返す */
+function liveGrades(work, st) {
+  const mm = maskMap(work);
+  return Object.entries(st.grades).filter(([id]) => mm.has(id))
+    .map(([id, g]) => ({ id, r: g.r, lv: mm.get(id).lv, k: mm.get(id).k }));
+}
 
 /* ───────── 小物 ───────── */
 const $ = sel => document.querySelector(sel);
@@ -108,9 +122,12 @@ async function showList() {
   const d = store.settings.density;
   for (const w of index.works) {
     const st = workState(w.slug);
+    let work = null;
+    try { work = await getWork(w.slug); } catch (e) { /* 一覧だけでも出す */ }
+    const masks = work ? [...maskMap(work).values()].filter(m => m.lv <= d) : [];
     const total = w.masks[d - 1];
-    const opened = Object.values(st.revealed).filter(lv => lv <= d).length;
-    const g = Object.values(st.grades);
+    const opened = masks.filter(m => m.id in st.revealed).length;
+    const g = work ? liveGrades(work, st) : [];
     const hits = g.filter(x => x.r === 1).length;
     page.append(h('a', { class: 'work-card', href: `#/read/${encodeURIComponent(w.slug)}` },
       h('div', { class: 't' }, w.title),
@@ -368,16 +385,21 @@ async function showStats() {
     const hit = list.filter(g => g.r === 1).length;
     return h('td', null, pct(hit, list.length), h('small', null, `${hit}/${list.length}`));
   };
-  const rows = [];
+  const rows = [], kindRows = [];
   const allG = [];
+  const kinds = Object.keys(KIND_LABEL);
   for (const w of index.works) {
-    const g = Object.values(workState(w.slug).grades);
+    let work;
+    try { work = await getWork(w.slug); } catch (e) { continue; }
+    const g = liveGrades(work, workState(w.slug));
     allG.push(...g);
     rows.push(h('tr', null, h('td', null, w.title),
       ...[1, 2, 3].map(lv => cell(g.filter(x => x.lv === lv))), cell(g)));
+    kindRows.push(h('tr', null, h('td', null, w.title), ...kinds.map(k => cell(g.filter(x => x.k === k)))));
   }
   rows.push(h('tr', null, h('td', null, h('b', null, '合計')),
     ...[1, 2, 3].map(lv => cell(allG.filter(x => x.lv === lv))), cell(allG)));
+  kindRows.push(h('tr', null, h('td', null, h('b', null, '合計')), ...kinds.map(k => cell(allG.filter(x => x.k === k)))));
 
   page.append(
     h('h2', null, '作品別・レベル別の正答率'),
@@ -385,7 +407,13 @@ async function showStats() {
       h('table', { class: 'stats' },
         h('thead', null, h('tr', null, h('th', null, '作品'), h('th', null, 'Lv1'), h('th', null, 'Lv2'), h('th', null, 'Lv3'), h('th', null, '計'))),
         h('tbody', null, rows))),
-    h('p', { class: 'foot' }, 'Lv はマスク自身の表示レベル（1＝少なめでも出る語、3＝多めの時だけ出る語）。採点した語だけを数えます。'),
+    h('p', { class: 'foot' }, 'Lv はマスク自身の表示レベル（1＝少なめでも出る語、3＝多めの時だけ出る語）。採点した語だけを数えます。マスクを作り直して無くなった語の採点は数えません（書き出しには残ります）。'),
+    h('h2', null, 'マスクの種類別の正答率'),
+    h('div', { class: 'stats-table-wrap' },
+      h('table', { class: 'stats' },
+        h('thead', null, h('tr', null, h('th', null, '作品'), ...kinds.map(k => h('th', null, KIND_LABEL[k])))),
+        h('tbody', null, kindRows))),
+    h('p', { class: 'foot' }, '前後の語＝近くに出てくる語の再出、推理＝描写から推理できる表現、慣用句＝やや難しい慣用句。'),
     h('div', { class: 'btn-row' },
       h('button', { class: 'wide-btn', onclick: () => exportGrades('download') }, '採点結果を JSON で保存'),
       h('button', { class: 'wide-btn', onclick: () => exportGrades('copy') }, 'JSON をコピー')));
@@ -407,7 +435,7 @@ async function exportGrades(mode) {
         if (!p.masks) continue;
         const txt = p.segs.map(s => s.t != null ? s.t : s.rb).join('');
         for (const m of p.masks) {
-          info[m.id] = { p: p.id, ans: txt.slice(m.s, m.e),
+          info[m.id] = { p: p.id, kind: m.k || null, currentLv: m.lv, ans: txt.slice(m.s, m.e),
             ctx: txt.slice(Math.max(0, m.s - 12), m.s) + '【' + txt.slice(m.s, m.e) + '】' + txt.slice(m.e, m.e + 12) };
         }
       }
