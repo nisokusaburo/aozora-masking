@@ -27,6 +27,7 @@ WORKS = {
     "rashomon": {"title": "羅生門", "author": ("芥川", "竜之介")},
     "yumejuya": {"title": "夢十夜", "author": ("夏目", "漱石")},
     "sangetsuki": {"title": "山月記", "author": ("中島", "敦")},
+    "hashiremerosu": {"title": "走れメロス", "author": ("太宰", "治")},
 }
 KANA_PREFERENCE = ["新字新仮名", "新字旧仮名", "旧字新仮名", "旧字旧仮名"]
 
