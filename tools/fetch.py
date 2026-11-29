@@ -28,6 +28,8 @@ WORKS = {
     "yumejuya": {"title": "夢十夜", "author": ("夏目", "漱石")},
     "sangetsuki": {"title": "山月記", "author": ("中島", "敦")},
     "hashiremerosu": {"title": "走れメロス", "author": ("太宰", "治")},
+    "chumon": {"title": "注文の多い料理店", "author": ("宮沢", "賢治")},
+    "remon": {"title": "檸檬", "author": ("梶井", "基次郎")},
 }
 KANA_PREFERENCE = ["新字新仮名", "新字旧仮名", "旧字新仮名", "旧字旧仮名"]
 

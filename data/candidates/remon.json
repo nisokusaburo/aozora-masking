@@ -1,0 +1,42 @@
+{
+ "work": "remon",
+ "generator": "claude-code-manual",
+ "criteriaVersion": 3,
+ "note": "p=段落ID, surface=表層文字列, nth=段落内で何回目の出現か(1始まり), level=1少なめ/2普通/3多め, kind=echo(前後の語の再出)/infer(描写から推理)/idiom(やや難しい慣用句), ctx=前後の文脈(【】が対象。検証用), reason=選んだ理由",
+ "masks": [
+  {"p": 1, "surface": "宿酔", "nth": 2, "level": 3, "kind": "echo", "ctx": "飲んでいると【宿酔】に相当した", "reason": "直前の「あとに宿酔があるように」"},
+  {"p": 1, "surface": "不吉", "nth": 2, "level": 2, "kind": "echo", "ctx": "いけないのはその【不吉】な塊だ", "reason": "冒頭の「えたいの知れない不吉な塊」"},
+  {"p": 2, "surface": "裏通り", "nth": 1, "level": 2, "kind": "infer", "ctx": "部屋が覗いていたりする【裏通り】が好き", "reason": "「よそよそしい表通りよりも」との対比"},
+  {"p": 3, "surface": "錯覚", "nth": 2, "level": 2, "kind": "echo", "ctx": "【錯覚】がようやく成功しはじめる", "reason": "前の「という錯覚を起こそうと努める」"},
+  {"p": 3, "surface": "壊れ", "nth": 1, "level": 3, "kind": "echo", "ctx": "私の錯覚と【壊れ】かかった街", "reason": "前段落の「壊れかかった街だとか」"},
+  {"p": 4, "surface": "花火", "nth": 2, "level": 3, "kind": "echo", "ctx": "【花火】そのものは第二段", "reason": "直前の「あの花火というやつが好きになった」"},
+  {"p": 5, "surface": "幽か", "nth": 2, "level": 3, "kind": "echo", "ctx": "あの味には【幽か】な爽やかな", "reason": "前の「あのびいどろの味ほど幽かな涼しい味」"},
+  {"p": 6, "surface": "贅沢", "nth": 2, "level": 2, "kind": "echo", "ctx": "と言って【贅沢】なもの", "reason": "直前の「贅沢ということが必要であった」"},
+  {"p": 6, "surface": "慰める", "nth": 2, "level": 2, "kind": "echo", "ctx": "自然私を【慰める】のだ", "reason": "前の「私自身を慰めるためには」"},
+  {"p": 7, "surface": "借金", "nth": 1, "level": 2, "kind": "echo", "ctx": "【借金】取りの亡霊", "reason": "冒頭の「背を焼くような借金」"},
+  {"p": 8, "surface": "裏通り", "nth": 1, "level": 2, "kind": "echo", "ctx": "先に言ったような【裏通り】", "reason": "「先に言ったような」。前の「裏通りが好きであった」"},
+  {"p": 8, "surface": "石", "nth": 1, "level": 3, "kind": "infer", "ctx": "見る人を【石】に化した", "reason": "ゴルゴン（メドゥーサ）の伝説"},
+  {"p": 9, "surface": "暗い", "nth": 1, "level": 2, "kind": "infer", "ctx": "その店頭の周囲だけが妙に【暗い】のだ", "reason": "「賑かな通り」「光がおびただしく街路へ流れ出ている」との逆接"},
+  {"p": 9, "surface": "帽子", "nth": 2, "level": 2, "kind": "echo", "ctx": "あそこの店は【帽子】の廂を", "reason": "直前の「眼深に冠った帽子の廂のように」"},
+  {"p": 9, "surface": "真暗", "nth": 2, "level": 3, "kind": "echo", "ctx": "そう周囲が【真暗】なため", "reason": "直前の「廂の上はこれも真暗なのだ」"},
+
+  {"p": 10, "surface": "不吉", "nth": 1, "level": 1, "kind": "echo", "ctx": "心を圧えつけていた【不吉】な塊", "reason": "冒頭の一文「えたいの知れない不吉な塊が私の心を始終圧えつけていた」"},
+  {"p": 10, "surface": "絵具", "nth": 1, "level": 3, "kind": "echo", "ctx": "レモンエロウの【絵具】を", "reason": "「想像の絵具」「安っぽい絵具」と重ねてきた語"},
+  {"p": 11, "surface": "冷たさ", "nth": 2, "level": 2, "kind": "echo", "ctx": "ようなその【冷たさ】は快い", "reason": "段落冒頭の「その檸檬の冷たさは」"},
+  {"p": 11, "surface": "肺尖", "nth": 1, "level": 2, "kind": "echo", "ctx": "私は【肺尖】を悪くして", "reason": "冒頭の「肺尖カタル」"},
+  {"p": 12, "surface": "胸一杯", "nth": 2, "level": 3, "kind": "echo", "ctx": "ついぞ【胸一杯】に呼吸した", "reason": "直前の「ふかぶかと胸一杯に」"},
+  {"p": 13, "surface": "嗅覚", "nth": 1, "level": 2, "kind": "infer", "ctx": "触覚や【嗅覚】や視覚", "reason": "冷たさ（冷覚）・握る（触覚）・嗅いでみた（嗅覚）・色（視覚）と前の場面を順にまとめている"},
+  {"p": 16, "surface": "重さ", "nth": 1, "level": 2, "kind": "echo", "ctx": "その【重さ】こそ", "reason": "直前の「つまりはこの重さなんだな」"},
+  {"p": 17, "surface": "丸善", "nth": 2, "level": 2, "kind": "echo", "ctx": "避けていた【丸善】が", "reason": "直前の「丸善の前だった」"},
+  {"p": 19, "surface": "幸福", "nth": 1, "level": 3, "kind": "echo", "ctx": "充たしていた【幸福】な感情", "reason": "「私は街の上で非常に幸福であった」「私は幸福だったのだ」"},
+  {"p": 19, "surface": "呪わ", "nth": 2, "level": 2, "kind": "echo", "ctx": "なんという【呪わ】れたことだ", "reason": "前の「しかも呪われたことには」"},
+  {"p": 19, "surface": "疲労", "nth": 2, "level": 3, "kind": "echo", "ctx": "手の筋肉に【疲労】が残って", "reason": "前の「歩き廻った疲労が出て来たのだ」"},
+
+  {"p": 21, "surface": "檸檬", "nth": 1, "level": 1, "kind": "infer", "ctx": "袂の中の【檸檬】を憶い出した", "reason": "果物屋で一つだけ買ったもの"},
+  {"p": 22, "surface": "昂奮", "nth": 1, "level": 2, "kind": "echo", "ctx": "先ほどの軽やかな【昂奮】が帰って", "reason": "「先ほどの」。前の「往来を軽やかな昂奮に弾んで」"},
+  {"p": 22, "surface": "慌しく", "nth": 2, "level": 3, "kind": "echo", "ctx": "また【慌しく】築きあげた", "reason": "直前の「また慌しく潰し」と対"},
+  {"p": 24, "surface": "紡錘形", "nth": 1, "level": 2, "kind": "echo", "ctx": "ひっそりと【紡錘形】の身体", "reason": "買ったときの「あの丈の詰まった紡錘形の恰好」"},
+  {"p": 28, "surface": "爆弾", "nth": 1, "level": 2, "kind": "infer", "ctx": "恐ろしい【爆弾】を仕掛けて", "reason": "「黄金色に輝く」檸檬の見立て。直後の「大爆発」"},
+  {"p": 29, "surface": "粉葉", "nth": 1, "level": 2, "kind": "idiom", "ctx": "丸善も【粉葉】みじん", "reason": "慣用句「こっぱみじん」"}
+ ]
+}
