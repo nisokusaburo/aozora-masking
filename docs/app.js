@@ -202,9 +202,11 @@ function renderReader() {
 /* 段落を DOM にする。マスクは親文字ごと隠す（検証済みなのでルビの途中で切れない） */
 function renderPara(p, density) {
   const cls = [p.indent ? 'indent' : '', p.align === 'end' ? 'end' : '',
-    p.heading ? `heading h${p.heading}` : ''].filter(Boolean).join(' ');
+    p.heading ? `heading h${p.heading}` : '', p.box ? 'box' : ''].filter(Boolean).join(' ');
+  // 罫囲みは枠の外側を字下げする（連続する段落で 1 つの枠に見せる）
+  const indentProp = p.box ? 'margin-inline-start' : 'padding-inline-start';
   const el = h('p', { class: cls || null, 'data-p': p.id,
-    style: p.blockIndent ? `padding-inline-start:${p.blockIndent}em` : null });
+    style: p.blockIndent ? `${indentProp}:${p.blockIndent}em` : null });
   const masks = (p.masks || []).filter(m => m.lv <= density);
   const maskAt = pos => masks.find(m => m.s <= pos && pos < m.e);
   const emph = (seg, node) => seg.em ? h('span', { class: 'em' }, node) : node; // 傍点

@@ -127,6 +127,9 @@ table.stats td small { color: var(--muted); display: block; font-size: 11px; }
 .reader p { margin: 0; text-align: justify; }
 .reader p.indent { text-indent: 1em; }
 .reader p.end { text-align: end; }
+.reader p.box { border-inline: 1px solid var(--line-strong, currentColor); padding-inline: 0.6em; margin-inline-end: 1em; }
+.reader p.box:not(p.box + p.box) { border-block-start: 1px solid var(--line-strong, currentColor); padding-block-start: 0.3em; }
+.reader p.box:not(:has(+ p.box)) { border-block-end: 1px solid var(--line-strong, currentColor); padding-block-end: 0.3em; }
 .reader rt { font-size: 0.5em; }
 .reader p.heading { font-weight: 600; font-size: 1.15em; padding-inline-start: 3em; }
 .reader.horizontal p.heading { margin: 1.6em 0 0.6em; }

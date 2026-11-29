@@ -78,6 +78,15 @@ class HeadingEmphasisTest(unittest.TestCase):
         p, _ = segs("［＃２字下げ］あいう")
         self.assertEqual(p["blockIndent"], 2)
 
+    def test_range_indent(self):
+        doc = parse_document("\n".join([
+            "題", "著者", "", "まえ", "［＃ここから３字下げ、罫囲み、横書き］",
+            "いち", "に", "［＃ここで字下げ終わり］", "あと", "", "底本：x"]))
+        ps = doc["paragraphs"]
+        self.assertEqual([p.get("blockIndent") for p in ps], [None, 3, 3, None])
+        self.assertTrue(ps[1].get("box"))
+        self.assertEqual(len(doc["warnings"]), 1)  # 横書きは無視して警告
+
     def test_emphasis(self):
         p, w = segs("生きもののさだめ［＃「さだめ」に傍点］だ")
         self.assertEqual(p["segs"], [{"t": "生きものの"}, {"t": "さだめ", "em": True}, {"t": "だ"}])

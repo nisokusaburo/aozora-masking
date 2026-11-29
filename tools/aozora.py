@@ -56,6 +56,9 @@ ALIGN_ANNOTS = {
     re.compile(r"^地付き$"): "end",
 }
 INDENT_RE = re.compile(r"^([０-９\d]+)字下げ$")
+RANGE_START_RE = re.compile(r"^［＃ここから([０-９\d]+)字下げ(?:、(.+))?］$")
+RANGE_END_RE = re.compile(r"^［＃ここで字下げ終わり］$")
+RANGE_OPTS = {"罫囲み": "box"}  # 範囲字下げに付く書式で対応するもの
 HEADING_RE = re.compile(r"^「(.+)」は(大|中|小)見出し$")
 EMPH_RE = re.compile(r"^「(.+)」に傍点$")
 EM_OPEN, EM_CLOSE = "", ""  # 傍点範囲の一時的な目印（解析後に取り除く）
@@ -244,10 +247,25 @@ def parse_document(text: str) -> dict:
     title, author, body, footer = split_document(text)
     warnings: list[str] = []
     paragraphs = []
+    block: dict = {}  # 「ここから N字下げ」〜「ここで字下げ終わり」の範囲内で各段落に付ける属性
     for n, line in enumerate(body):
         if not line.strip():
             continue  # 空行は段落にしない
+        rs = RANGE_START_RE.match(line.strip())
+        if rs:
+            block = {"blockIndent": _zen2int(rs.group(1))}
+            for opt in (rs.group(2) or "").split("、"):
+                if opt in RANGE_OPTS:
+                    block[RANGE_OPTS[opt]] = True
+                elif opt:
+                    warnings.append(f"{n + 1}行目: 未対応の範囲書式を無視: {opt}")
+            continue
+        if RANGE_END_RE.match(line.strip()):
+            block = {}
+            continue
         para = parse_line(line, warnings, n + 1)
+        if block and not para.get("heading"):
+            para = {**block, **para}
         para = {"id": len(paragraphs) + 1, **para}
         paragraphs.append(para)
     return {
