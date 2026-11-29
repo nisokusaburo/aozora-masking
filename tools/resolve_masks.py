@@ -57,6 +57,9 @@ def main(slug: str) -> None:
             "slug": w["slug"], "title": w["title"], "author": w["author"],
             "chars": chars,
             "masks": [sum(1 for m in ms if m["lv"] <= lv) for lv in (1, 2, 3)],
+            # 種類別の件数（レベルごとの累計）。一覧の説明文の割合に使う
+            "kinds": {k: [sum(1 for m in ms if m["k"] == k and m["lv"] <= lv) for lv in (1, 2, 3)]
+                      for k in ("echo", "infer", "idiom")},
         })
     dump(WORKS / "index.json", {"works": index})
     print(f"\n書き出し: docs/works/{slug}.json、docs/works/index.json")

@@ -1,5 +1,5 @@
 /* オフライン対応：初回にアプリと全作品を保存し、以後はキャッシュを先に返して裏で更新する */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = `maskread-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
