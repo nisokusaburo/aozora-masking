@@ -113,19 +113,6 @@ $('#btn-stats').addEventListener('click', () => { location.hash = '#/stats'; });
 
 /* ───────── 作品一覧 ───────── */
 
-/* 説明文の 3 パターンに、全作品・現在の密度でのおおよその割合を添える */
-function showKindRatios(page, works, density) {
-  const count = k => works.reduce((n, w) => n + (w.kinds ? w.kinds[k][density - 1] : 0), 0);
-  const kinds = ['echo', 'infer', 'idiom'];
-  const total = kinds.reduce((n, k) => n + count(k), 0);
-  if (!total) return;
-  for (const el of page.querySelectorAll('.ratio')) {
-    const pct = count(el.dataset.kind) / total * 100;
-    el.textContent = pct === 0 ? '（この密度ではなし）'
-      : pct < 1 ? '（1%未満）' : `（約${Math.round(pct)}%）`;
-  }
-}
-
 async function showList() {
   setBar({ title: 'マスキング読書' });
   const page = h('div', { class: 'page' },
@@ -133,11 +120,11 @@ async function showList() {
       h('h2', null, 'マスキング読書とは'),
       h('p', null, '名作の一部を隠した状態で読み、隠れた言葉を当てながら読み進める読書です。隠れている言葉は、主に次の3パターンです。'),
       h('ol', null,
-        h('li', null, h('b', null, '作品内のどこかにある言葉'), h('span', { class: 'ratio', 'data-kind': 'echo' }),
+        h('li', null, h('b', null, '作品内のどこかにある言葉'), '（約85%）',
           '　作品のどこかに、同じ言葉が使われています。'),
-        h('li', null, h('b', null, '必然的にその表現になる言葉'), h('span', { class: 'ratio', 'data-kind': 'infer' }),
+        h('li', null, h('b', null, '必然的にその表現になる言葉'), '（約10%）',
           '　当てるには、推論や文脈を読む力が必要です。'),
-        h('li', null, h('b', null, '慣用句'), h('span', { class: 'ratio', 'data-kind': 'idiom' }),
+        h('li', null, h('b', null, '慣用句'), '（約5%）',
           '　慣用句の知識が試されます。'))),
     h('h2', null, `作品（密度：${DENSITY_LABEL[store.settings.density]}）`));
   view.append(page);
@@ -145,7 +132,6 @@ async function showList() {
   try { index = await getIndex(); }
   catch (e) { page.append(h('p', null, '作品一覧を読み込めませんでした。')); return; }
   const d = store.settings.density;
-  showKindRatios(page, index.works, d);
   for (const w of index.works) {
     const st = workState(w.slug);
     let work = null;
