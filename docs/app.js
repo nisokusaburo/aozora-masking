@@ -154,6 +154,9 @@ async function showList() {
     '本文は青空文庫（',
     h('a', { href: 'https://www.aozora.gr.jp/', target: '_blank', rel: 'noopener' }, 'https://www.aozora.gr.jp/'),
     '）のファイルを使用しています。底本・入力・校正の情報は各作品の末尾にあります。'));
+  page.append(h('p', { class: 'foot contact' },
+    '連絡先：X（旧Twitter）',
+    h('a', { href: 'https://x.com/nisokusaburo', target: '_blank', rel: 'noopener' }, '@nisokusaburo')));
 }
 
 /* ───────── 読書画面 ───────── */

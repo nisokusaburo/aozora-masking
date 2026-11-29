@@ -88,6 +88,7 @@ button { font: inherit; color: inherit; }
 .meter > i { display: block; height: 100%; background: var(--accent); }
 .foot { font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 24px; }
 .foot a { color: inherit; }
+.foot.contact { margin-top: 8px; }
 
 .stats-table-wrap { overflow-x: auto; }
 table.stats { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
